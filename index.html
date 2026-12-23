@@ -1,0 +1,1444 @@
+
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ELİF ♥ EMİR - Bizim 2026 Yılımızın Oyunu</title>
+    <!-- Türkçe karakter desteği güçlü piksel font: Pixelify Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        input, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #b8c0dc;
+            font-family: 'Pixelify Sans', sans-serif;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* Retro Altın Sarı Başlık */
+        .retro-title {
+            color: #ffd93d;
+            text-shadow:
+                0px 4px 0px #b45309,
+                0px -2px 0px #78350f,
+                2px 0px 0px #78350f,
+                -2px 0px 0px #78350f,
+                3px 3px 0px #451a03,
+                0px 0px 24px rgba(255, 217, 61, 0.75);
+            letter-spacing: 2px;
+        }
+
+        /* Retro Sarı Buton */
+        .retro-btn {
+            background: linear-gradient(180deg, #ffe047 0%, #fbbf24 100%);
+            border: 4px solid #78350f;
+            color: #451a03;
+            box-shadow:
+                inset 0 4px 0 rgba(255, 255, 255, 0.6),
+                inset 0 -4px 0 rgba(180, 83, 9, 0.4),
+                0 6px 0 #78350f,
+                0 12px 24px rgba(69, 26, 3, 0.35);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+
+        .retro-btn:hover {
+            background: linear-gradient(180deg, #ffeb70 0%, #fccb3e 100%);
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 4px 0 rgba(255, 255, 255, 0.7),
+                inset 0 -4px 0 rgba(180, 83, 9, 0.4),
+                0 8px 0 #78350f,
+                0 16px 28px rgba(69, 26, 3, 0.4);
+        }
+
+        .retro-btn:active {
+            transform: translateY(4px);
+            box-shadow:
+                inset 0 2px 0 rgba(255, 255, 255, 0.4),
+                0 2px 0 #78350f,
+                0 4px 10px rgba(69, 26, 3, 0.3);
+        }
+
+        /* Retro UI Panel */
+        .pixel-panel {
+            background: rgba(255, 250, 240, 0.97);
+            border: 4px solid #4a3b52;
+            box-shadow:
+                inset 0 3px 0 #ffffff,
+                inset 0 -3px 0 #e2d9ea,
+                0 8px 0 rgba(45, 34, 53, 0.45);
+        }
+
+        .pixel-btn-sm {
+            background: rgba(255, 255, 255, 0.92);
+            border: 3px solid #4a3b52;
+            color: #36263d;
+            box-shadow: 0 3px 0 #4a3b52;
+            transition: transform 0.08s, box-shadow 0.08s, background 0.1s;
+        }
+
+        .pixel-btn-sm:hover {
+            background: #fff9db;
+        }
+
+        .pixel-btn-sm:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #4a3b52;
+        }
+
+        /* Polaroid Fotoğraf Çerçevesi */
+        .polaroid-frame {
+            background: #ffffff;
+            border: 3px solid #4a3b52;
+            padding: 8px 8px 18px 8px;
+            box-shadow: 0 4px 0 rgba(74, 59, 82, 0.25);
+        }
+
+        /* Hızlı Erişim Rota Çubuğu */
+        .route-node {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #4a3b52;
+            background: #fffaf0;
+            color: #4a3b52;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s, background 0.12s;
+            box-shadow: 0 2px 0 #4a3b52;
+            flex-shrink: 0;
+        }
+        .route-node:hover {
+            transform: translateY(-2px);
+            background: #ffe047;
+        }
+        .route-node.has-memory {
+            background: #ffd93d;
+            border-color: #78350f;
+            color: #451a03;
+        }
+        .route-node.has-photo {
+            background: #ff6b8b;
+            border-color: #881337;
+            color: #ffffff;
+        }
+
+        /* Yüzen animasyonlar */
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-soft {
+            animation: floatSoft 2.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+        .pulse-heart {
+            display: inline-block;
+            animation: pulseHeart 1.4s ease-in-out infinite;
+            color: #ffd93d;
+            text-shadow: 0 3px 0 #be123c, 0 0 14px rgba(244, 63, 94, 0.7);
+        }
+
+        /* Toast Bildirimi */
+        #toast {
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        /* Mobil D-Pad */
+        .dpad-btn {
+            background: rgba(255, 255, 255, 0.85);
+            border: 3px solid #4a3b52;
+            box-shadow: 0 4px 0 rgba(74, 59, 82, 0.6);
+            color: #4a3b52;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .dpad-btn:active {
+            background: rgba(255, 224, 71, 0.95);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(74, 59, 82, 0.6);
+        }
+
+        /* Kaydırma çubuğu */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1e9f6;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #9f86b0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ana Oyun Canvası -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Üst Sağ Küçük Kontroller -->
+    <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+        <button id="audioToggleBtn" class="pixel-btn-sm rounded-xl px-3 py-2 text-sm font-bold flex items-center gap-1 cursor-pointer" title="Müzik Aç/Kapat">
+            <span id="audioIcon">🔇</span>
+            <span class="hidden sm:inline">Ses</span>
+        </button>
+        <button id="customizeBtn" class="pixel-btn-sm rounded-xl px-3 py-2 text-sm font-bold flex items-center gap-1 cursor-pointer" title="İsimleri ve Yılı Özelleştir">
+            ✏️ <span class="hidden sm:inline">Özelleştir</span>
+        </button>
+    </div>
+
+    <!-- BAŞLANGIÇ EKRANI -->
+    <div id="titleScreen" class="fixed inset-0 z-20 flex flex-col items-center justify-center pointer-events-none px-4">
+        <div class="flex flex-col items-center text-center pointer-events-auto mt-10 sm:mt-4">
+            <h1 id="displayTitle" class="retro-title text-4xl sm:text-6xl md:text-7xl font-bold leading-tight mb-2 float-soft">
+                <span id="titleName1">ELİF</span>
+                <span class="pulse-heart mx-1 sm:mx-2">♥</span>
+                <span id="titleName2">EMİR</span>
+            </h1>
+            <p id="displaySubtitle" class="text-white text-lg sm:text-2xl font-semibold mb-7 drop-shadow-[0_2px_4px_rgba(45,34,53,0.9)] tracking-wide">
+                bizim 2026 yılımızın oyunu
+            </p>
+            <button id="startBtn" class="retro-btn rounded-xl px-10 sm:px-14 py-3 sm:py-4 text-xl sm:text-2xl font-bold tracking-wider cursor-pointer flex items-center gap-3">
+                <span>▶</span>
+                <span>BAŞLA</span>
+            </button>
+        </div>
+
+        <div id="bottomStatus" class="fixed bottom-4 left-0 right-0 text-center text-white/95 text-sm sm:text-base font-medium drop-shadow-[0_2px_3px_rgba(30,20,40,0.85)]">
+            <span id="loadedCountText">6 ev hazır</span> · <span id="savedPhotoCountText">0 fotoğraf yüklendi</span>
+        </div>
+    </div>
+
+    <!-- OYUN İÇİ HUD -->
+    <div id="gameHud" class="fixed inset-0 z-20 pointer-events-none hidden">
+        <!-- Üst Sol Bilgi & Butonlar -->
+        <div class="fixed top-4 left-4 flex flex-wrap items-center gap-2 pointer-events-auto max-w-[70vw]">
+            <button id="homeBtn" class="pixel-btn-sm rounded-xl px-3 py-2 text-sm font-bold cursor-pointer">
+                ← Ana Menü
+            </button>
+            <div class="pixel-panel rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold text-[#36263d] flex items-center gap-2">
+                <span>🏠</span>
+                <span id="memoryCounter">0/6 anı</span>
+            </div>
+            <button id="addHouseBtn" class="pixel-btn-sm rounded-xl px-3 py-2 text-xs sm:text-sm font-bold cursor-pointer bg-amber-100 hover:bg-amber-200">
+                + Yeni Ev Ekle
+            </button>
+        </div>
+
+        <!-- Yakındaki Eve Giriş Butonu (E tuşu veya Dokunmatik) -->
+        <div id="interactHint" class="fixed top-20 left-1/2 -translate-x-1/2 pointer-events-auto hidden">
+            <button id="interactBtn" class="retro-btn rounded-xl px-5 py-2 text-sm sm:text-base font-bold cursor-pointer flex items-center gap-2">
+                <span>🏠</span>
+                <span id="interactBtnText">1. Eve Gir (E)</span>
+            </button>
+        </div>
+
+        <!-- Alt Orta Mini Rota Çubuğu -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 pointer-events-auto max-w-[92vw]">
+            <div class="bg-[#2d2235]/85 backdrop-blur-sm px-3 py-2 rounded-2xl border-2 border-white/30 shadow-xl flex flex-col items-center gap-1.5">
+                <div id="routeBar" class="flex items-center gap-1 overflow-x-auto custom-scroll max-w-[85vw] py-0.5 px-1">
+                    <!-- JS ile doldurulacak: [1] — [2] — [3] ... -->
+                </div>
+                <div class="text-white/90 text-[11px] sm:text-xs hidden sm:block">
+                    Yürümek için <b>WASD / Ok</b> · Kaydırmak için <b>Sürükle</b> · Anı için <b>Eve Tıkla</b>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil / Dokunmatik D-Pad -->
+        <div class="fixed bottom-20 right-4 grid grid-cols-3 gap-1.5 pointer-events-auto md:hidden opacity-90">
+            <div></div>
+            <button class="dpad-btn w-11 h-11" data-dir="up">▲</button>
+            <div></div>
+            <button class="dpad-btn w-11 h-11" data-dir="left">◄</button>
+            <button class="dpad-btn w-11 h-11" data-dir="down">▼</button>
+            <button class="dpad-btn w-11 h-11" data-dir="right">►</button>
+        </div>
+    </div>
+
+    <!-- EV ANI & FOTOĞRAF MODALI -->
+    <div id="houseModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#1e1526]/70 backdrop-blur-[2px] p-3 sm:p-4">
+        <div class="pixel-panel rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto custom-scroll p-5 sm:p-6 relative text-[#36263d]">
+            <!-- Üst Başlık -->
+            <div class="flex items-start justify-between border-b-2 border-[#e2d9ea] pb-3 mb-4 gap-3">
+                <div class="flex-1">
+                    <span id="modalHouseBadge" class="inline-block bg-amber-300 border-2 border-[#78350f] text-[#451a03] text-xs font-bold px-2.5 py-0.5 rounded-md mb-1.5">EV #1</span>
+                    <input id="modalTitleInput" type="text" maxlength="36" placeholder="Ev Başlığı..." class="w-full text-xl sm:text-2xl font-bold text-[#36263d] bg-white/80 border-2 border-[#d1c4dc] focus:border-amber-500 rounded-lg px-2.5 py-1 focus:outline-none">
+                </div>
+                <button id="closeHouseModalX" class="pixel-btn-sm rounded-lg px-2.5 py-1 text-lg font-bold cursor-pointer leading-none">×</button>
+            </div>
+
+            <!-- Tarih -->
+            <div class="mb-3">
+                <label class="block text-xs font-bold text-rose-600 mb-1 uppercase tracking-wider">📅 Tarih</label>
+                <input id="modalDateInput" type="text" maxlength="25" placeholder="Örn: 14 Ocak 2026" class="w-full px-3 py-1.5 rounded-lg border-2 border-[#d1c4dc] bg-white focus:outline-none focus:border-amber-500 font-semibold text-sm sm:text-base">
+            </div>
+
+            <!-- Fotoğraf Yükleme Alanı (Polaroid) -->
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-[#5a4668] mb-1.5 uppercase tracking-wider">📸 Bu Evin Fotoğrafı</label>
+                <div id="photoDropZone" class="polaroid-frame rounded-lg text-center cursor-pointer transition-colors hover:bg-amber-50/60">
+                    <input id="photoFileInput" type="file" accept="image/*" class="hidden">
+
+                    <!-- Önizleme -->
+                    <div id="photoPreviewWrap" class="hidden relative">
+                        <img id="photoPreviewImg" src="" alt="Anı Fotoğrafı" class="w-full max-h-60 object-cover rounded border-2 border-[#4a3b52]/20 mx-auto">
+                        <div class="flex items-center justify-center gap-2 mt-2.5">
+                            <button id="changePhotoBtn" type="button" class="pixel-btn-sm rounded-lg px-3 py-1 text-xs font-bold cursor-pointer">
+                                🔄 Değiştir
+                            </button>
+                            <button id="removePhotoBtn" type="button" class="pixel-btn-sm rounded-lg px-3 py-1 text-xs font-bold cursor-pointer text-rose-700 bg-rose-50 hover:bg-rose-100">
+                                🗑️ Kaldır
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Yükleme Kutusu -->
+                    <div id="photoEmptyWrap" class="py-6 px-3 border-2 border-dashed border-[#9f86b0] rounded bg-[#faf6fc]">
+                        <div class="text-3xl mb-1.5">🖼️</div>
+                        <p class="font-bold text-sm sm:text-base text-[#4a3b52]">Fotoğraf Yüklemek İçin Tıkla</p>
+                        <p class="text-xs text-[#7b658a] mt-0.5">veya fotoğrafı buraya sürükle bırak</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anı Notu -->
+            <div class="mb-5">
+                <label class="block text-xs font-bold text-[#5a4668] mb-1 uppercase tracking-wider">💌 Anı Notun</label>
+                <textarea id="modalNoteInput" rows="3" maxlength="500" placeholder="Bu evde geçen güzel anıyı buraya yaz..." class="w-full px-3 py-2 rounded-lg border-2 border-[#d1c4dc] bg-white focus:outline-none focus:border-amber-500 text-sm sm:text-base leading-relaxed resize-y"></textarea>
+            </div>
+
+            <!-- Kaydet / Kapat -->
+            <div class="flex items-center gap-2">
+                <button id="cancelHouseBtn" type="button" class="pixel-btn-sm rounded-xl px-4 py-2.5 font-bold cursor-pointer">
+                    Kapat
+                </button>
+                <button id="saveHouseBtn" type="button" class="retro-btn flex-1 rounded-xl py-2.5 text-lg font-bold cursor-pointer">
+                    💾 Kaydet ♥
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÖZELLEŞTİRME MODALI -->
+    <div id="customizeModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#1e1526]/65 backdrop-blur-[2px] p-4">
+        <div class="pixel-panel rounded-2xl max-w-sm w-full p-6 text-[#36263d]">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">✏️ Oyunu Özelleştir</h2>
+            <div class="space-y-3 mb-5">
+                <div>
+                    <label class="block text-sm font-bold mb-1">1. İsim</label>
+                    <input id="inputName1" type="text" maxlength="12" class="w-full px-3 py-2 rounded-lg border-2 border-[#4a3b52] bg-white focus:outline-none focus:border-amber-500 font-bold" value="ELİF">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">2. İsim</label>
+                    <input id="inputName2" type="text" maxlength="12" class="w-full px-3 py-2 rounded-lg border-2 border-[#4a3b52] bg-white focus:outline-none focus:border-amber-500 font-bold" value="EMİR">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Yıl</label>
+                    <input id="inputYear" type="text" maxlength="4" class="w-full px-3 py-2 rounded-lg border-2 border-[#4a3b52] bg-white focus:outline-none focus:border-amber-500 font-bold" value="2026">
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <button id="cancelCustomizeBtn" class="pixel-btn-sm flex-1 rounded-xl py-2 font-bold cursor-pointer">İptal</button>
+                <button id="saveCustomizeBtn" class="retro-btn flex-1 rounded-xl py-2 font-bold cursor-pointer">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BİLDİRİMİ -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4">
+        <div class="bg-[#4a3b52] text-[#ffd93d] border-3 border-[#ffd93d] px-5 py-2.5 rounded-xl font-bold text-base shadow-xl flex items-center gap-2">
+            <span id="toastText">Anı kaydedildi! ♥</span>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. VERİ VE LOCALSTORAGE YÖNETİMİ
+           ========================================================= */
+        const STORAGE_KEY_CONFIG = 'pixel_love_village_config_v3';
+        const STORAGE_KEY_HOUSES = 'pixel_love_village_houses_v3';
+
+        let config = {
+            name1: "ELİF",
+            name2: "EMİR",
+            year: "2026"
+        };
+
+        const roofPalette = ['#8b4c58', '#4e6391', '#6e5c8a', '#9c6055', '#48706e', '#7a4d66'];
+
+        const defaultHouses = [
+            {
+                id: 1,
+                title: "İlk Tanışma Evi",
+                date: "14 Ocak 2026",
+                note: "Dışarıda lapa lapa kar yağarken iki sıcak kahve alıp saatlerce güldüğümüz o ilk akşam...",
+                photo: null,
+                roof: "#8b4c58"
+            },
+            {
+                id: 2,
+                title: "Kahve Günü",
+                date: "14 Şubat 2026",
+                note: "Sokak lambalarının altında yürürken zamanın nasıl geçtiğini hiç anlamamıştık. İyi ki varsın sevgilim.",
+                photo: null,
+                roof: "#4e6391"
+            },
+            {
+                id: 3,
+                title: "Bahar Evi",
+                date: "23 Nisan 2026",
+                note: "Rüzgar her şeyi uçurmaya çalışsa da birlikte en güzel anılarımızdan birini biriktirdik.",
+                photo: null,
+                roof: "#6e5c8a"
+            },
+            {
+                id: 4,
+                title: "Şarkımız Evi",
+                date: "19 Haziran 2026",
+                note: "Yol boyunca aynı şarkıyı bıkmadan on kere başa sarıp birlikte söylediğimiz o efsane gün!",
+                photo: null,
+                roof: "#9c6055"
+            },
+            {
+                id: 5,
+                title: "Doğum Günü Evi",
+                date: "15 Ağustos 2026",
+                note: "Kayan bir yıldız görünce ikimiz de aynı dileği tutmuştuk: Nice yılları hep böyle el ele geçirmek.",
+                photo: null,
+                roof: "#48706e"
+            },
+            {
+                id: 6,
+                title: "Kış Tatili Evi",
+                date: "23 Aralık 2026",
+                note: "Başkaları çorap hediye ederken ben sana bizim küçük piksel dünyamızı yaptım. Seni çok seviyorum! ♥",
+                photo: null,
+                roof: "#7a4d66"
+            }
+        ];
+
+        let houses = [];
+
+        function loadData() {
+            try {
+                const savedCfg = localStorage.getItem(STORAGE_KEY_CONFIG);
+                if (savedCfg) config = { ...config, ...JSON.parse(savedCfg) };
+
+                const savedHouses = localStorage.getItem(STORAGE_KEY_HOUSES);
+                if (savedHouses) {
+                    houses = JSON.parse(savedHouses);
+                } else {
+                    houses = JSON.parse(JSON.stringify(defaultHouses));
+                }
+            } catch (err) {
+                houses = JSON.parse(JSON.stringify(defaultHouses));
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(config));
+                localStorage.setItem(STORAGE_KEY_HOUSES, JSON.stringify(houses));
+            } catch (err) {
+                showToast("Depolama alanı doldu! Daha küçük fotoğraf deneyin.");
+            }
+        }
+
+        loadData();
+
+        /* =========================================================
+           2. UZUN & KIVRIMLI DÜNYA (SCROLLING WORLD & WINDING PATH)
+           ========================================================= */
+        const HOUSE_SPACING_X = 480;
+        let worldWidth = 3200;
+
+        // Kıvrımlı S-şeklinde yolun Y koordinatı (ekran yüksekliğine göre)
+        function getPathY(wx) {
+            const centerY = height * 0.54;
+            const amp = Math.min(135, height * 0.19);
+            return centerY + Math.sin(wx * 0.0042) * amp + Math.cos(wx * 0.0021) * (amp * 0.35);
+        }
+
+        // Her evin sırasına göre dünya koordinatı
+        function getHouseWorldPos(index) {
+            const wx = 340 + index * HOUSE_SPACING_X;
+            const pathY = getPathY(wx);
+            // Evleri sırayla yolun bir üstüne bir altına yerleştir
+            const side = (index % 2 === 0) ? -1 : 1;
+            const wy = pathY + side * Math.min(115, height * 0.16);
+            return { x: wx, y: wy, pathY };
+        }
+
+        function updateWorldSize() {
+            worldWidth = Math.max(3200, 680 + houses.length * HOUSE_SPACING_X);
+        }
+
+        /* =========================================================
+           3. WEB AUDIO (Retro Müzik Kutusu)
+           ========================================================= */
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let musicInterval = null;
+        const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+        let noteIdx = 0;
+
+        function playSoftNote(freq, duration = 0.35, vol = 0.04) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playChime() {
+            if (!audioCtx || !isAudioPlaying) return;
+            playSoftNote(587.33, 0.14, 0.06);
+            setTimeout(() => playSoftNote(880, 0.22, 0.06), 80);
+            setTimeout(() => playSoftNote(1174.66, 0.3, 0.05), 160);
+        }
+
+        function toggleAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (isAudioPlaying) {
+                isAudioPlaying = false;
+                clearInterval(musicInterval);
+                document.getElementById('audioIcon').textContent = '🔇';
+            } else {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                isAudioPlaying = true;
+                document.getElementById('audioIcon').textContent = '🔊';
+                musicInterval = setInterval(() => {
+                    playSoftNote(melodyNotes[noteIdx % melodyNotes.length], 0.45, 0.035);
+                    noteIdx++;
+                }, 480);
+            }
+        }
+
+        /* =========================================================
+           4. CANVAS, KAMERA & OYUN DURUMU
+           ========================================================= */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let mode = 'title';
+        let modalOpen = false;
+        let frame = 0;
+
+        let cameraX = 0;
+        let targetCameraX = 0;
+        let cameraFollowPlayer = true;
+
+        let hoveredHouseId = null;
+        let nearbyHouse = null;
+        let activeHouseId = null;
+        let tempPhotoBase64 = null;
+
+        const player = { x: 200, y: 300, speed: 4.5, dir: 1, moving: false };
+        const partner = { x: 150, y: 300, dir: 1, moving: false };
+        const trail = [];
+        const keys = { up: false, down: false, left: false, right: false };
+
+        // Ekran sürükleme (Pan) durumu
+        let isDragging = false;
+        let dragMoved = false;
+        let dragStartX = 0;
+        let dragStartCamX = 0;
+
+        // Kar taneleri
+        const snowflakes = [];
+        for (let i = 0; i < 95; i++) {
+            snowflakes.push({
+                x: Math.random() * 1920,
+                y: Math.random() * 1080,
+                size: Math.random() < 0.6 ? 3 : 5,
+                speedY: 0.6 + Math.random() * 1.1,
+                speedX: -0.35 + Math.random() * 0.7
+            });
+        }
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            updateWorldSize();
+            if (mode === 'title') {
+                cameraX = 0;
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        /* =========================================================
+           5. PİKSEL ART ÇİZİM FONKSİYONLARI
+           ========================================================= */
+        function pxRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+        }
+
+        function drawSkyAndGround() {
+            const grad = ctx.createLinearGradient(0, 0, 0, height);
+            grad.addColorStop(0, '#9faad1');
+            grad.addColorStop(0.5, '#bfc6e3');
+            grad.addColorStop(1, '#d9def0');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+        }
+
+        // Kıvrımlı S-şeklinde patika
+        function drawWindingPath() {
+            const step = 20;
+            const startX = Math.max(0, Math.floor(cameraX / step) * step - 60);
+            const endX = Math.min(worldWidth, cameraX + width + 80);
+
+            // Patika kenar bordürü
+            ctx.fillStyle = 'rgba(130, 140, 175, 0.35)';
+            ctx.beginPath();
+            for (let wx = startX; wx <= endX; wx += step) {
+                const sy = getPathY(wx) - 38;
+                if (wx === startX) ctx.moveTo(wx - cameraX, sy);
+                else ctx.lineTo(wx - cameraX, sy);
+            }
+            for (let wx = endX; wx >= startX; wx -= step) {
+                ctx.lineTo(wx - cameraX, getPathY(wx) + 38);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Ana karlı yol yüzeyi
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+            ctx.beginPath();
+            for (let wx = startX; wx <= endX; wx += step) {
+                const sy = getPathY(wx) - 30;
+                if (wx === startX) ctx.moveTo(wx - cameraX, sy);
+                else ctx.lineTo(wx - cameraX, sy);
+            }
+            for (let wx = endX; wx >= startX; wx -= step) {
+                ctx.lineTo(wx - cameraX, getPathY(wx) + 30);
+            }
+            ctx.closePath();
+            ctx.fill();
+
+            // Kesik kesik yürüyüş taşları
+            ctx.fillStyle = 'rgba(165, 175, 205, 0.45)';
+            for (let wx = startX; wx <= endX; wx += 48) {
+                const py = getPathY(wx) + Math.sin(wx * 0.05) * 8;
+                pxRect(wx - cameraX - 8, py - 4, 16, 8, 'rgba(165, 175, 205, 0.45)');
+            }
+        }
+
+        // Donmuş Gölet ve Tahta Köprü
+        function drawPondAndBridge(wx) {
+            const sx = wx - cameraX;
+            if (sx < -240 || sx > width + 240) return;
+            const py = getPathY(wx);
+
+            // Donmuş gölet
+            ctx.fillStyle = '#8ec5e8';
+            ctx.beginPath();
+            ctx.ellipse(sx, py, 95, 145, 0.12, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#d9f0ff';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            // Buz parlama çizgileri
+            ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(sx - 35, py - 90);
+            ctx.lineTo(sx - 10, py - 110);
+            ctx.moveTo(sx + 15, py + 70);
+            ctx.lineTo(sx + 40, py + 55);
+            ctx.stroke();
+
+            // Tahta Köprü (yolun üstünde)
+            pxRect(sx - 68, py - 38, 136, 76, '#5c3c28');
+            for (let bx = -60; bx <= 54; bx += 16) {
+                pxRect(sx + bx, py - 34, 12, 68, '#966647');
+                pxRect(sx + bx, py - 34, 12, 6, '#c48f68');
+            }
+            // Köprü korkulukları
+            pxRect(sx - 68, py - 44, 136, 10, '#4a2e1e');
+            pxRect(sx - 68, py + 34, 136, 10, '#4a2e1e');
+            pxRect(sx - 64, py - 46, 130, 3, '#eef2ff');
+        }
+
+        function drawPineTree(wx, wy, scale = 1) {
+            const x = wx - cameraX;
+            if (x < -90 || x > width + 90) return;
+            const u = Math.max(4, Math.min(5.5, width / 235)) * scale;
+
+            ctx.fillStyle = 'rgba(55, 65, 95, 0.22)';
+            ctx.beginPath();
+            ctx.ellipse(x, wy + u * 2.2, u * 4.5, u * 1.4, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            pxRect(x - u * 0.9, wy, u * 1.8, u * 2.4, '#5a3f57');
+            const layers = [
+                { w: 7, h: 2.2, dy: -2 },
+                { w: 5.5, h: 2.2, dy: -4.2 },
+                { w: 4, h: 2.2, dy: -6.4 },
+                { w: 2.5, h: 2.0, dy: -8.4 }
+            ];
+            layers.forEach(l => {
+                pxRect(x - (l.w * u) / 2, wy + l.dy * u, l.w * u, l.h * u, '#3b5f70');
+                pxRect(x - (l.w * u) / 2 + u * 0.3, wy + l.dy * u, (l.w - 0.6) * u, u * 0.85, '#528091');
+                pxRect(x - (l.w * u) / 2 + u * 0.2, wy + l.dy * u - u * 0.25, (l.w - 0.4) * u, u * 0.65, '#f0f4ff');
+            });
+        }
+
+        function drawStreetlight(wx, wy) {
+            const x = wx - cameraX;
+            if (x < -80 || x > width + 80) return;
+            const u = 4;
+            pxRect(x - u * 0.6, wy - u * 10, u * 1.2, u * 11, '#3d3145');
+            pxRect(x - u * 1.5, wy + u * 0.6, u * 3, u * 1.2, '#3d3145');
+
+            const glow = ctx.createRadialGradient(x, wy - u * 11, 2, x, wy - u * 11, 46);
+            glow.addColorStop(0, 'rgba(255, 224, 115, 0.58)');
+            glow.addColorStop(1, 'rgba(255, 224, 115, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(x, wy - u * 11, 46, 0, Math.PI * 2);
+            ctx.fill();
+
+            pxRect(x - u * 1.2, wy - u * 12, u * 2.4, u * 2.4, '#ffd966');
+            pxRect(x - u * 1.6, wy - u * 12.6, u * 3.2, u * 0.8, '#3d3145');
+        }
+
+        function drawSnowman(wx, wy) {
+            const x = wx - cameraX;
+            if (x < -60 || x > width + 60) return;
+            const u = 3.6;
+            ctx.fillStyle = 'rgba(45, 50, 80, 0.18)';
+            ctx.beginPath();
+            ctx.ellipse(x, wy + u * 3.5, u * 3.5, u * 1.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            pxRect(x - u * 2.8, wy, u * 5.6, u * 3.8, '#f0f4ff');
+            pxRect(x - u * 2.0, wy - u * 3.2, u * 4.0, u * 3.2, '#ffffff');
+            pxRect(x - u * 2.2, wy - u * 0.5, u * 4.4, u * 1.0, '#e11d48');
+            pxRect(x - u * 1.0, wy - u * 2.1, u * 0.7, u * 0.7, '#2a1c30');
+            pxRect(x + u * 0.4, wy - u * 2.1, u * 0.7, u * 0.7, '#2a1c30');
+            pxRect(x, wy - u * 1.4, u * 1.5, u * 0.7, '#fb923c');
+        }
+
+        function getHouseUnit() {
+            return Math.max(3.8, Math.min(5.2, width / 235));
+        }
+
+        function drawHouse(house, index, isHovered) {
+            const pos = getHouseWorldPos(index);
+            const x = pos.x - cameraX;
+            const y = pos.y;
+            if (x < -140 || x > width + 140) return;
+
+            const u = getHouseUnit();
+
+            // Yola bağlanan küçük patika
+            const dirToPath = (pos.pathY > y) ? 1 : -1;
+            const dist = Math.abs(pos.pathY - y);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.fillRect(x - u * 2.5, (dirToPath > 0 ? y + u * 5 : pos.pathY), u * 5, dist);
+
+            // Hover / Yakın parlama
+            if (isHovered && mode === 'play') {
+                ctx.fillStyle = 'rgba(255, 224, 71, 0.35)';
+                ctx.beginPath();
+                ctx.ellipse(x, y + u * 2, u * 13.5, u * 9.8, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Gölge
+            pxRect(x - u * 10, y + u * 6.5, u * 20, u * 2.4, 'rgba(45, 50, 80, 0.22)');
+
+            // Duvar
+            pxRect(x - u * 8.5, y - u * 2, u * 17, u * 9, '#d6c6b8');
+            pxRect(x - u * 8.5, y - u * 2, u * 17, u * 1.2, '#b8a596');
+            pxRect(x - u * 8.8, y + u * 6.5, u * 17.6, u * 0.8, '#4a3b52');
+
+            // Kapı
+            pxRect(x - u * 1.6, y + u * 2.4, u * 3.2, u * 4.2, '#5c3c42');
+            pxRect(x + u * 0.7, y + u * 4.4, u * 0.6, u * 0.6, '#ffd275');
+
+            // Baca
+            pxRect(x + u * 4, y - u * 9.5, u * 2.8, u * 4.5, '#6e5a6b');
+            pxRect(x + u * 3.6, y - u * 9.8, u * 3.6, u * 0.8, '#f0f4ff');
+
+            // Duman
+            const smokeOffset = (frame * 0.55 + house.id * 9) % 24;
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.7 - smokeOffset / 35})`;
+            pxRect(x + u * 4.6 + Math.sin(frame * 0.05 + house.id) * 4, y - u * 11 - smokeOffset, u * 1.8, u * 1.6, ctx.fillStyle);
+
+            // Çatı
+            const rc = house.roof || '#8b4c58';
+            pxRect(x - u * 10.5, y - u * 4, u * 21, u * 2.5, rc);
+            pxRect(x - u * 8.8, y - u * 6.2, u * 17.6, u * 2.4, rc);
+            pxRect(x - u * 6.8, y - u * 8.0, u * 13.6, u * 2.0, rc);
+            pxRect(x - u * 9.5, y - u * 4.4, u * 19, u * 0.9, '#eef2ff');
+            pxRect(x - u * 7.8, y - u * 6.5, u * 15.6, u * 0.8, '#eef2ff');
+
+            // Sıcak pencereler
+            [-6.4, 3.0].forEach(wx => {
+                pxRect(x + wx * u, y + u * 1, u * 3.4, u * 3.2, '#4a3b52');
+                pxRect(x + wx * u + u * 0.4, y + u * 1.4, u * 2.6, u * 2.4, '#ffd275');
+                pxRect(x + wx * u + u * 1.5, y + u * 1.4, u * 0.4, u * 2.4, '#4a3b52');
+                pxRect(x + wx * u + u * 0.4, y + u * 2.4, u * 2.6, u * 0.4, '#4a3b52');
+            });
+
+            // Sıralı Numara Tabelası (Evin ön solunda)
+            const signX = x - u * 10.8;
+            const signY = y + u * 3.0;
+            pxRect(signX - u * 0.4, signY, u * 0.8, u * 4.2, '#5c4257');
+            pxRect(signX - u * 2.6, signY - u * 3.6, u * 5.2, u * 4.2, '#4a3544');
+            pxRect(signX - u * 2.2, signY - u * 3.2, u * 4.4, u * 3.4, '#ffd93d');
+            ctx.fillStyle = '#451a03';
+            ctx.font = `bold ${Math.round(u * 2.9)}px "Pixelify Sans", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(house.id), signX, signY - u * 1.5);
+
+            // Yüzen kalp / yıldız göstergesi
+            const floatY = Math.sin(frame * 0.08 + house.id) * 4;
+            if (house.photo) {
+                drawPixelHeart(x, y - u * 12.2 + floatY, u * 0.95, '#ff4d6d');
+            } else if (house.note && house.note.trim().length > 0) {
+                ctx.font = `bold ${Math.round(u * 3.2)}px "Pixelify Sans", sans-serif`;
+                ctx.fillStyle = '#ffd93d';
+                ctx.textAlign = 'center';
+                ctx.fillText('★', x, y - u * 11.2 + floatY);
+            }
+
+            // Ev etiketi
+            if (mode === 'play') {
+                ctx.font = `bold ${Math.round(Math.max(11, u * 2.6))}px "Pixelify Sans", sans-serif`;
+                const label = `${house.id}. ${house.title}`;
+                const tw = ctx.measureText(label).width;
+                const bg = isHovered ? '#ffd93d' : 'rgba(45, 34, 53, 0.8)';
+                const fg = isHovered ? '#36263d' : '#ffffff';
+                pxRect(x - tw / 2 - 7, y + u * 8.2, tw + 14, Math.max(19, u * 3.8), bg);
+                ctx.fillStyle = fg;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, x, y + u * 8.2 + Math.max(19, u * 3.8) / 2);
+            }
+        }
+
+        function drawSignpost(wx, wy, text) {
+            const x = wx - cameraX;
+            if (x < -100 || x > width + 100) return;
+            const u = Math.max(4, Math.min(5.5, width / 220));
+            pxRect(x - u * 0.9, wy, u * 1.8, u * 16, '#5c4257');
+            pxRect(x - u * 7.5, wy - u * 5.2, u * 15, u * 6.2, '#4a3544');
+            pxRect(x - u * 7.0, wy - u * 4.7, u * 14, u * 5.2, '#a37b68');
+            pxRect(x - u * 7.0, wy - u * 4.9, u * 14, u * 0.9, '#eef2ff');
+            ctx.fillStyle = '#3b242c';
+            ctx.font = `bold ${Math.round(u * 3.6)}px "Pixelify Sans", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x, wy - u * 1.8);
+        }
+
+        function drawCharacter(wx, wy, label, colors, isMoving, facing = 1, showHeart = false) {
+            const x = (mode === 'title') ? wx : wx - cameraX;
+            const u = Math.max(3.6, Math.min(4.6, width / 265));
+            const bob = isMoving ? Math.abs(Math.sin(frame * 0.25)) * u * 1.2 : Math.sin(frame * 0.06) * u * 0.35;
+
+            ctx.fillStyle = 'rgba(45, 50, 80, 0.25)';
+            ctx.beginPath();
+            ctx.ellipse(x, wy + u * 4.5, u * 3.2, u * 1.1, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            const cy = wy - bob;
+            const legSwap = isMoving ? Math.sin(frame * 0.25) * u * 0.9 : 0;
+            pxRect(x - u * 2 + legSwap, cy + u * 2, u * 1.6, u * 2.4, '#36263d');
+            pxRect(x + u * 0.4 - legSwap, cy + u * 2, u * 1.6, u * 2.4, '#36263d');
+
+            pxRect(x - u * 2.4, cy - u * 2.2, u * 4.8, u * 4.4, '#36263d');
+            pxRect(x - u * 1.9, cy - u * 1.8, u * 3.8, u * 3.6, colors.shirt);
+
+            pxRect(x - u * 2.8, cy - u * 7.6, u * 5.6, u * 5.4, '#36263d');
+            pxRect(x - u * 2.3, cy - u * 7.1, u * 4.6, u * 4.4, '#ffe0cc');
+
+            pxRect(x - u * 2.8, cy - u * 8.4, u * 5.6, u * 2.6, colors.hair);
+            if (colors.longHair) {
+                pxRect(x - u * 3.1, cy - u * 6.5, u * 1.2, u * 5.2, colors.hair);
+                pxRect(x + u * 1.9, cy - u * 6.5, u * 1.2, u * 5.2, colors.hair);
+            }
+
+            const eyeOffset = facing * u * 0.4;
+            pxRect(x - u * 1.2 + eyeOffset, cy - u * 4.8, u * 0.8, u * 1.0, '#2a1c30');
+            pxRect(x + u * 0.6 + eyeOffset, cy - u * 4.8, u * 0.8, u * 1.0, '#2a1c30');
+            pxRect(x - u * 1.8 + eyeOffset, cy - u * 3.8, u * 0.9, u * 0.6, '#ff9aa2');
+            pxRect(x + u * 1.1 + eyeOffset, cy - u * 3.8, u * 0.9, u * 0.6, '#ff9aa2');
+
+            ctx.font = `bold ${Math.round(u * 2.6)}px "Pixelify Sans", sans-serif`;
+            const tw = ctx.measureText(label).width;
+            pxRect(x - tw / 2 - 4, cy - u * 12.2, tw + 8, u * 3.1, 'rgba(45, 34, 53, 0.72)');
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, x, cy - u * 10.6);
+
+            if (showHeart) {
+                const hFloat = Math.sin(frame * 0.1) * 4;
+                drawPixelHeart(x + u * 4.5, cy - u * 9.5 + hFloat, u * 0.9, '#ff4d6d');
+            }
+        }
+
+        function drawPixelHeart(x, y, s, color) {
+            ctx.fillStyle = color;
+            pxRect(x - s * 2, y - s, s * 1.5, s * 1.5, color);
+            pxRect(x + s * 0.5, y - s, s * 1.5, s * 1.5, color);
+            pxRect(x - s * 2.5, y - s * 0.2, s * 5, s * 1.6, color);
+            pxRect(x - s * 1.5, y + s * 1.2, s * 3, s * 1.2, color);
+            pxRect(x - s * 0.6, y + s * 2.2, s * 1.2, s * 0.9, color);
+        }
+
+        function drawSnow() {
+            snowflakes.forEach(s => {
+                s.y += s.speedY;
+                s.x += s.speedX + Math.sin(frame * 0.01 + s.y * 0.01) * 0.25;
+                if (s.y > height) { s.y = -6; s.x = Math.random() * width; }
+                if (s.x > width) s.x = 0;
+                if (s.x < 0) s.x = width;
+                pxRect(s.x, s.y, s.size, s.size, 'rgba(255,255,255,0.85)');
+            });
+        }
+
+        /* =========================================================
+           6. OYUN DÖNGÜSÜ
+           ========================================================= */
+        function update() {
+            frame++;
+
+            if (mode === 'play' && !modalOpen) {
+                let dx = 0, dy = 0;
+                if (keys.up) dy -= 1;
+                if (keys.down) dy += 1;
+                if (keys.left) dx -= 1;
+                if (keys.right) dx += 1;
+
+                if (dx !== 0 && dy !== 0) {
+                    dx *= 0.7071;
+                    dy *= 0.7071;
+                }
+
+                player.moving = (dx !== 0 || dy !== 0);
+                if (dx !== 0) player.dir = dx > 0 ? 1 : -1;
+
+                if (player.moving) {
+                    cameraFollowPlayer = true;
+                    player.x = Math.max(40, Math.min(worldWidth - 60, player.x + dx * player.speed));
+                    player.y = Math.max(70, Math.min(height - 90, player.y + dy * player.speed));
+
+                    trail.push({ x: player.x, y: player.y, dir: player.dir });
+                    if (trail.length > 16) trail.shift();
+                    if (trail.length > 12) {
+                        const target = trail[0];
+                        partner.x += (target.x - partner.x) * 0.25;
+                        partner.y += (target.y - partner.y) * 0.25;
+                        partner.dir = target.dir;
+                        partner.moving = true;
+                    }
+                } else {
+                    partner.moving = false;
+                }
+
+                // Kamera yumuşak takip (lerp)
+                if (cameraFollowPlayer) {
+                    targetCameraX = player.x - width * 0.5;
+                }
+                const maxCamX = Math.max(0, worldWidth - width);
+                targetCameraX = Math.max(0, Math.min(maxCamX, targetCameraX));
+                cameraX += (targetCameraX - cameraX) * 0.08;
+
+                // Yakındaki ev kontrolü (E tuşu / etkileşim butonu için)
+                let foundNear = null;
+                houses.forEach((h, i) => {
+                    const pos = getHouseWorldPos(i);
+                    if (Math.hypot(player.x - pos.x, player.y - pos.y) < 95) {
+                        foundNear = h;
+                    }
+                });
+                nearbyHouse = foundNear;
+                const hintEl = document.getElementById('interactHint');
+                if (nearbyHouse) {
+                    hintEl.classList.remove('hidden');
+                    document.getElementById('interactBtnText').textContent = `${nearbyHouse.id}. Eve Gir (E)`;
+                } else {
+                    hintEl.classList.add('hidden');
+                }
+            }
+        }
+
+        function render() {
+            drawSkyAndGround();
+            drawWindingPath();
+
+            // Gölet ve Köprü (evlerin arasında)
+            drawPondAndBridge(1060);
+            if (worldWidth > 2600) drawPondAndBridge(2500);
+
+            // Dekoratif sokak lambaları ve kardan adamlar
+            for (let wx = 200; wx < worldWidth - 100; wx += 360) {
+                const py = getPathY(wx);
+                drawStreetlight(wx, py - 48);
+                if (wx % 720 === 200) drawSnowman(wx + 95, py + 62);
+            }
+
+            // Çam ağaçları
+            for (let wx = 90; wx < worldWidth; wx += 220) {
+                const py = getPathY(wx);
+                drawPineTree(wx, Math.max(70, py - 195), 0.9 + ((wx % 3) * 0.08));
+                drawPineTree(wx + 110, Math.min(height - 55, py + 175), 0.95);
+            }
+
+            // Evler
+            houses.forEach((h, i) => drawHouse(h, i, h.id === hoveredHouseId));
+
+            // Yıl tabelası (giriş ekranında)
+            if (mode === 'title') {
+                drawSignpost(width * 0.43, height * 0.30, config.year);
+            }
+
+            const c1Colors = { shirt: '#5fa8a3', hair: '#2e2230', longHair: false };
+            const c2Colors = { shirt: '#f4a2a8', hair: '#7c4d3e', longHair: true };
+
+            if (mode === 'title') {
+                drawCharacter(width * 0.22, height * 0.48, config.name2, c1Colors, false, 1, false);
+                drawCharacter(width * 0.275, height * 0.48, config.name1, c2Colors, false, -1, true);
+            } else {
+                drawCharacter(partner.x, partner.y, config.name2, c1Colors, partner.moving, partner.dir, false);
+                drawCharacter(player.x, player.y, config.name1, c2Colors, player.moving, player.dir, true);
+            }
+
+            drawSnow();
+        }
+
+        function gameLoop() {
+            update();
+            render();
+            requestAnimationFrame(gameLoop);
+        }
+
+        /* =========================================================
+           7. TIKLAMA, SÜRÜKLEME, ANILAR & FOTOĞRAF OPTİMİZASYONU
+           ========================================================= */
+        function findHouseAt(screenX, screenY) {
+            const u = getHouseUnit();
+            for (let i = 0; i < houses.length; i++) {
+                const pos = getHouseWorldPos(i);
+                const sx = pos.x - cameraX;
+                if (Math.abs(screenX - sx) < u * 12 && Math.abs(screenY - pos.y) < u * 11) {
+                    return houses[i];
+                }
+            }
+            return null;
+        }
+
+        // Fare ile sürükle (Pan) ve Eve Tıkla
+        canvas.addEventListener('mousedown', (e) => {
+            if (mode !== 'play' || modalOpen) return;
+            isDragging = true;
+            dragMoved = false;
+            dragStartX = e.clientX;
+            dragStartCamX = cameraX;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (mode !== 'play' || modalOpen) {
+                canvas.style.cursor = 'default';
+                hoveredHouseId = null;
+                return;
+            }
+            if (isDragging) {
+                const delta = dragStartX - e.clientX;
+                if (Math.abs(delta) > 6) {
+                    dragMoved = true;
+                    cameraFollowPlayer = false;
+                    targetCameraX = Math.max(0, Math.min(worldWidth - width, dragStartCamX + delta));
+                }
+            }
+            const rect = canvas.getBoundingClientRect();
+            const h = findHouseAt(e.clientX - rect.left, e.clientY - rect.top);
+            hoveredHouseId = h ? h.id : null;
+            canvas.style.cursor = isDragging ? 'grabbing' : (h ? 'pointer' : 'grab');
+        });
+
+        window.addEventListener('mouseup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (!dragMoved && mode === 'play' && !modalOpen) {
+                const rect = canvas.getBoundingClientRect();
+                const h = findHouseAt(e.clientX - rect.left, e.clientY - rect.top);
+                if (h) openHouseModal(h);
+            }
+        });
+
+        // Dokunmatik sürükleme & tıklama
+        canvas.addEventListener('touchstart', (e) => {
+            if (mode !== 'play' || modalOpen) return;
+            if (e.touches.length === 1) {
+                isDragging = true;
+                dragMoved = false;
+                dragStartX = e.touches[0].clientX;
+                dragStartCamX = cameraX;
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (!isDragging || mode !== 'play' || modalOpen) return;
+            const delta = dragStartX - e.touches[0].clientX;
+            if (Math.abs(delta) > 8) {
+                dragMoved = true;
+                cameraFollowPlayer = false;
+                targetCameraX = Math.max(0, Math.min(worldWidth - width, dragStartCamX + delta));
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            if (!dragMoved && e.changedTouches.length === 1 && mode === 'play' && !modalOpen) {
+                const rect = canvas.getBoundingClientRect();
+                const h = findHouseAt(e.changedTouches[0].clientX - rect.left, e.changedTouches[0].clientY - rect.top);
+                if (h) openHouseModal(h);
+            }
+        });
+
+        // Hızlı Rota Çubuğu Oluşturma
+        function renderRouteBar() {
+            const bar = document.getElementById('routeBar');
+            bar.innerHTML = '';
+            houses.forEach((h, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'route-node';
+                if (h.photo) btn.classList.add('has-photo');
+                else if (h.note && h.note.trim().length > 0) btn.classList.add('has-memory');
+                btn.textContent = h.id;
+                btn.title = `${h.id}. ${h.title}`;
+                btn.addEventListener('click', () => {
+                    const pos = getHouseWorldPos(i);
+                    cameraFollowPlayer = false;
+                    targetCameraX = Math.max(0, Math.min(worldWidth - width, pos.x - width * 0.5));
+                    openHouseModal(h);
+                });
+                bar.appendChild(btn);
+
+                if (i < houses.length - 1) {
+                    const line = document.createElement('span');
+                    line.className = 'text-white/50 text-xs font-bold px-0.5';
+                    line.textContent = '—';
+                    bar.appendChild(line);
+                }
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 2400);
+        }
+
+        function updateUI() {
+            document.getElementById('titleName1').textContent = config.name1;
+            document.getElementById('titleName2').textContent = config.name2;
+            document.getElementById('displaySubtitle').textContent = `bizim ${config.year} yılımızın oyunu`;
+            document.title = `${config.name1} ♥ ${config.name2} - Bizim ${config.year} Yılımızın Oyunu`;
+
+            const withPhoto = houses.filter(h => !!h.photo).length;
+            document.getElementById('memoryCounter').textContent = `${withPhoto}/${houses.length} anı`;
+            document.getElementById('loadedCountText').textContent = `${houses.length} ev hazır`;
+            document.getElementById('savedPhotoCountText').textContent = `${withPhoto} fotoğraf yüklendi`;
+            renderRouteBar();
+        }
+
+        // Fotoğraf önizleme & boyut optimizasyonu (max 900px)
+        function renderPhotoPreview(base64) {
+            const previewWrap = document.getElementById('photoPreviewWrap');
+            const emptyWrap = document.getElementById('photoEmptyWrap');
+            const img = document.getElementById('photoPreviewImg');
+            if (base64) {
+                img.src = base64;
+                previewWrap.classList.remove('hidden');
+                emptyWrap.classList.add('hidden');
+            } else {
+                img.src = '';
+                previewWrap.classList.add('hidden');
+                emptyWrap.classList.remove('hidden');
+            }
+        }
+
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 900;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    const off = document.createElement('canvas');
+                    off.width = w; off.height = h;
+                    off.getContext('2d').drawImage(img, 0, 0, w, h);
+                    tempPhotoBase64 = off.toDataURL('image/jpeg', 0.8);
+                    renderPhotoPreview(tempPhotoBase64);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openHouseModal(house) {
+            activeHouseId = house.id;
+            tempPhotoBase64 = house.photo || null;
+            modalOpen = true;
+            playChime();
+
+            document.getElementById('modalHouseBadge').textContent = `EV #${house.id}`;
+            document.getElementById('modalTitleInput').value = house.title;
+            document.getElementById('modalDateInput').value = house.date || '';
+            document.getElementById('modalNoteInput').value = house.note || '';
+            renderPhotoPreview(tempPhotoBase64);
+
+            const modal = document.getElementById('houseModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHouseModal() {
+            document.getElementById('houseModal').classList.add('hidden');
+            document.getElementById('houseModal').classList.remove('flex');
+            modalOpen = false;
+            activeHouseId = null;
+        }
+
+        const photoDropZone = document.getElementById('photoDropZone');
+        const photoFileInput = document.getElementById('photoFileInput');
+
+        photoDropZone.addEventListener('click', (e) => {
+            if (e.target.closest('#removePhotoBtn')) return;
+            photoFileInput.click();
+        });
+
+        photoFileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+            photoFileInput.value = '';
+        });
+
+        photoDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            photoDropZone.classList.add('ring-4', 'ring-amber-400');
+        });
+        photoDropZone.addEventListener('dragleave', () => {
+            photoDropZone.classList.remove('ring-4', 'ring-amber-400');
+        });
+        photoDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            photoDropZone.classList.remove('ring-4', 'ring-amber-400');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+        });
+
+        document.getElementById('removePhotoBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            tempPhotoBase64 = null;
+            renderPhotoPreview(null);
+        });
+
+        document.getElementById('saveHouseBtn').addEventListener('click', () => {
+            const h = houses.find(item => item.id === activeHouseId);
+            if (h) {
+                h.title = document.getElementById('modalTitleInput').value.trim() || `Ev #${h.id}`;
+                h.date = document.getElementById('modalDateInput').value.trim();
+                h.note = document.getElementById('modalNoteInput').value.trim();
+                h.photo = tempPhotoBase64;
+                saveData();
+                updateUI();
+                showToast("Anı kaydedildi! ♥");
+            }
+            closeHouseModal();
+        });
+
+        document.getElementById('cancelHouseBtn').addEventListener('click', closeHouseModal);
+        document.getElementById('closeHouseModalX').addEventListener('click', closeHouseModal);
+        document.getElementById('interactBtn').addEventListener('click', () => {
+            if (nearbyHouse) openHouseModal(nearbyHouse);
+        });
+
+        // Yeni Ev Ekle (Sıradaki numara ile kıvrımlı yolun devamına)
+        document.getElementById('addHouseBtn').addEventListener('click', () => {
+            const newId = houses.length + 1;
+            houses.push({
+                id: newId,
+                title: `Yeni Anı Evi`,
+                date: config.year,
+                note: "",
+                photo: null,
+                roof: roofPalette[newId % roofPalette.length]
+            });
+            updateWorldSize();
+            saveData();
+            updateUI();
+
+            // Kamerayı yeni eklenen eve kaydır
+            const pos = getHouseWorldPos(houses.length - 1);
+            cameraFollowPlayer = false;
+            targetCameraX = Math.max(0, Math.min(worldWidth - width, pos.x - width * 0.5));
+            showToast(`Ev #${newId} yolun devamına eklendi! 🏠`);
+        });
+
+        // Başla / Ana Menü
+        document.getElementById('startBtn').addEventListener('click', () => {
+            mode = 'play';
+            player.x = 180;
+            player.y = getPathY(180);
+            partner.x = 130;
+            partner.y = getPathY(130);
+            cameraX = 0;
+            targetCameraX = 0;
+            cameraFollowPlayer = true;
+            trail.length = 0;
+            document.getElementById('titleScreen').classList.add('hidden');
+            document.getElementById('gameHud').classList.remove('hidden');
+            updateUI();
+        });
+
+        document.getElementById('homeBtn').addEventListener('click', () => {
+            mode = 'title';
+            cameraX = 0;
+            document.getElementById('gameHud').classList.add('hidden');
+            document.getElementById('titleScreen').classList.remove('hidden');
+            updateUI();
+        });
+
+        document.getElementById('audioToggleBtn').addEventListener('click', toggleAudio);
+
+        // Özelleştir Modalı
+        const customizeModal = document.getElementById('customizeModal');
+        document.getElementById('customizeBtn').addEventListener('click', () => {
+            document.getElementById('inputName1').value = config.name1;
+            document.getElementById('inputName2').value = config.name2;
+            document.getElementById('inputYear').value = config.year;
+            customizeModal.classList.remove('hidden');
+            customizeModal.classList.add('flex');
+            modalOpen = true;
+        });
+
+        document.getElementById('cancelCustomizeBtn').addEventListener('click', () => {
+            customizeModal.classList.add('hidden');
+            customizeModal.classList.remove('flex');
+            modalOpen = false;
+        });
+
+        document.getElementById('saveCustomizeBtn').addEventListener('click', () => {
+            const n1 = document.getElementById('inputName1').value.trim().toUpperCase();
+            const n2 = document.getElementById('inputName2').value.trim().toUpperCase();
+            const yr = document.getElementById('inputYear').value.trim();
+            if (n1) config.name1 = n1;
+            if (n2) config.name2 = n2;
+            if (yr) config.year = yr;
+            saveData();
+            updateUI();
+            customizeModal.classList.add('hidden');
+            customizeModal.classList.remove('flex');
+            modalOpen = false;
+            showToast("Ayarlar kaydedildi! ✨");
+        });
+
+        // Klavye & D-Pad
+        window.addEventListener('keydown', (e) => {
+            if (modalOpen) return;
+            const k = e.key.toLowerCase();
+            if (k === 'arrowup' || k === 'w') keys.up = true;
+            if (k === 'arrowdown' || k === 's') keys.down = true;
+            if (k === 'arrowleft' || k === 'a') keys.left = true;
+            if (k === 'arrowright' || k === 'd') keys.right = true;
+            if ((k === 'e' || k === ' ') && nearbyHouse) openHouseModal(nearbyHouse);
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const k = e.key.toLowerCase();
+            if (k === 'arrowup' || k === 'w') keys.up = false;
+            if (k === 'arrowdown' || k === 's') keys.down = false;
+            if (k === 'arrowleft' || k === 'a') keys.left = false;
+            if (k === 'arrowright' || k === 'd') keys.right = false;
+        });
+
+        document.querySelectorAll('.dpad-btn').forEach(btn => {
+            const dir = btn.dataset.dir;
+            const startMove = (e) => { e.preventDefault(); keys[dir] = true; };
+            const endMove = (e) => { e.preventDefault(); keys[dir] = false; };
+            btn.addEventListener('touchstart', startMove);
+            btn.addEventListener('touchend', endMove);
+            btn.addEventListener('mousedown', startMove);
+            btn.addEventListener('mouseup', endMove);
+            btn.addEventListener('mouseleave', endMove);
+        });
+
+        window.onload = function () {
+            updateUI();
+            gameLoop();
+        };
+    </script>
+</body>
+</html>
